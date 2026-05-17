@@ -1,0 +1,77 @@
+<!-- compose.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAN-A-MAIL | Compose</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+<header class="app-header">
+  <div class="header-left">
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="CAN-A-MAIL Logo" class="header-logo">
+  </div>
+  <div class="header-center">
+    <h1>Compose Mail</h1>
+  </div>
+  <div class="header-right">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture" class="profile-pic">
+  </div>
+</header>
+
+
+
+  <main class="page-content">
+    <!-- Recipient -->
+    <input type="email" id="recipient" placeholder="Recipient Email" class="input-field" required>
+
+    <!-- Subject -->
+    <input type="text" id="subject" placeholder="Subject" class="input-field" required>
+
+    <!-- Message -->
+    <textarea id="body" placeholder="Write your message here..." class="input-area" required></textarea>
+
+    <!-- Buttons -->
+    <div class="button-group">
+      <button class="btn-primary" id="reviewBtn">Review</button>
+    </div>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html">🏠 Home</a>
+    <a href="inbox.html" class="active">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <script>
+    // Handle "Review" button click
+    document.getElementById('reviewBtn').addEventListener('click', function() {
+      const recipient = document.getElementById('recipient').value;
+      const subject = document.getElementById('subject').value;
+      const body = document.getElementById('body').value;
+
+      if (!recipient || !subject || !body) {
+        alert("⚠️ Please fill in all fields before reviewing.");
+        return;
+      }
+
+      // Encode form values into query string for review page
+      const query = new URLSearchParams({
+        recipient: recipient,
+        subject: subject,
+        body: body
+      });
+
+      // Redirect to review page with query parameters
+      window.location.href = `compose-review.html?${query.toString()}`;
+    });
+  </script>
+
+<script src="js/header.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- inbox.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAN-A-MAIL | Inbox</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+<header class="app-header">
+  <div class="header-left">
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="CAN-A-MAIL Logo" class="header-logo">
+  </div>
+  <div class="header-center">
+    <h1>Inbox</h1>
+  </div>
+  <div class="header-right">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture" class="profile-pic">
+  </div>
+</header>
+
+
+  <!-- Inbox Messages -->
+  <main class="inbox-list">
+    <!-- Each message is a link to its "open mail" page -->
+    <a href="inbox-alice.html" class="inbox-item">
+      <h3>Alice</h3>
+      <p>Welcome to CANAMail</p>
+    </a>
+
+    <a href="inbox-bob.html" class="inbox-item">
+      <h3>Bob</h3>
+      <p>Your package is ready</p>
+    </a>
+
+    <a href="inbox-charlie.html" class="inbox-item">
+      <h3>Charlie</h3>
+      <p>Invoice attached</p>
+    </a>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html">🏠 Home</a>
+    <a href="inbox.html" class="active">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <script src="js/header.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!-- upload-csv.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAN-A-MAIL | Upload CSV</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/scripts.js" defer></script>
+</head>
+<body>
+
+  <!-- Header -->
+<header class="app-header">
+  <div class="header-left">
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="CAN-A-MAIL Logo" class="header-logo">
+  </div>
+  <div class="header-center">
+    <h1>Upload CSV</h1>
+  </div>
+  <div class="header-right">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture" class="profile-pic">
+  </div>
+</header>
+
+  <main class="page-content">
+    <p>Please select a CSV file with recipient information to begin your Bulk Send.</p>
+
+    <form class="upload-form" onsubmit="handleCSVUpload(event)">
+      <input type="file" id="csvFile" accept=".csv" required>
+      <button type="submit" class="btn-primary">📂 Upload</button>
+    </form>
+
+    <p id="uploadStatus" class="status-message"></p>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html">🏠 Home</a>
+    <a href="inbox.html">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <script src="js/header.js"></script>
+
+</body>
+</html>

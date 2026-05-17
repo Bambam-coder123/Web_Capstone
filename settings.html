@@ -1,0 +1,75 @@
+<!-- settings.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CAN-A-MAIL | Settings</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+<header class="app-header">
+  <div class="header-left">
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="CAN-A-MAIL Logo" class="header-logo">
+  </div>
+  <div class="header-center">
+    <h1>Settings</h1>
+  </div>
+  <div class="header-right">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture" class="profile-pic">
+  </div>
+</header>
+
+  
+
+  <section class="settings-section">
+    <h3>Preferences</h3>
+    <label><input type="checkbox" checked> Enable Notifications</label><br>
+    <label><input type="checkbox"> Dark Mode</label>
+  </section>
+
+  <main class="page-content">
+  <h2>Settings</h2>
+  <ul class="settings-options">
+    <li><a href="profile-settings.html">Profile Settings</a></li>
+    <li><a href="security-privacy.html">Security & Privacy</a></li>
+    <!-- Add this near the bottom of your settings.html, inside your main content -->
+<button id="logoutBtn" class="btn-secondary">Log Out</button>
+
+  </ul>
+</main>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html">🏠 Home</a>
+    <a href="inbox.html" class="active">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <script src="js/header.js"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (logoutBtn) {
+    logoutBtn.addEventListener("click", () => {
+      // Clear user data
+      localStorage.removeItem("fullName");
+      localStorage.removeItem("email");
+      localStorage.removeItem("profilePic");
+
+      // Optionally clear any other saved items:
+      // localStorage.clear();
+
+      // Redirect to Landing page
+      window.location.href = "landing.html";
+    });
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAN-A-MAIL - Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="dashboard-container">
+
+    <!-- Logo Placeholder -->
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="Logo Placeholder" class="dashboard-logo">
+
+    <!-- Welcome Title -->
+    <h2 class="dashboard-title" id="welcome-message">Welcome, User</h2>
+
+    <!-- Dashboard Options -->
+    <div class="dashboard-grid">
+      <a href="compose.html" class="dashboard-card">Compose Mail</a>
+      <a href="bulksend.html" class="dashboard-card">Bulk Send</a>
+      <a href="tracking.html" class="dashboard-card">Tracking</a>
+      <a href="delivery.html" class="dashboard-card">Delivery Options</a>
+      <a href="inbox.html" class="dashboard-card">Inbox</a>
+      <a href="documents.html" class="dashboard-card">Documents</a>
+      <a href="settings.html" class="dashboard-card">Settings</a>
+    </div>
+  </div>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html" class="active">🏠 Home</a>
+    <a href="inbox.html">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <!-- Script for welcome message -->
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const welcomeMessage = document.getElementById("welcome-message");
+      const savedName = localStorage.getItem("fullName");
+
+      if (savedName && savedName.trim() !== "") {
+        welcomeMessage.textContent = `Welcome, ${savedName}`;
+      } else {
+        welcomeMessage.textContent = "Welcome, User";
+      }
+    });
+  </script>
+
+</body>
+</html>
+

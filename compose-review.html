@@ -1,0 +1,83 @@
+<!-- compose-review.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAN-A-MAIL | Review Mail</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Header with Logo -->
+  <!-- Header -->
+<header class="app-header">
+  <div class="header-left">
+    <img src="assets/CANAMAIL_LOGO copy.png" alt="CAN-A-MAIL Logo" class="header-logo">
+  </div>
+  <div class="header-center">
+    <h1>Review Mail</h1>
+  </div>
+  <div class="header-right">
+    <img id="profile-picture" src="images/default-profile.png" alt="Profile Picture" class="profile-pic">
+  </div>
+</header>
+
+
+
+
+  <!-- Review Section -->
+  <main class="page-content">
+    <div class="review-container">
+
+      <div class="review-box">
+        <p><strong>To:</strong></p>
+        <div class="review-field" id="reviewRecipient"></div>
+      </div>
+
+      <div class="review-box">
+        <p><strong>Subject:</strong></p>
+        <div class="review-field" id="reviewSubject"></div>
+      </div>
+
+      <div class="review-box">
+        <p><strong>Message:</strong></p>
+        <div class="review-field message-body" id="reviewBody"></div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="button-group">
+        <button class="btn-primary" onclick="sendMail()">Send</button>
+        <button class="btn-secondary" onclick="window.history.back()">Edit</button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Bottom Tab Bar -->
+  <footer class="tab-bar">
+    <a href="dashboard.html">🏠 Home</a>
+    <a href="inbox.html">📥 Inbox</a>
+    <a href="documents.html">📄 Documents</a>
+    <a href="settings.html">⚙️ Settings</a>
+  </footer>
+
+  <!-- Script for review data -->
+  <script>
+    // Parse query params
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('reviewRecipient').textContent = params.get('recipient');
+    document.getElementById('reviewSubject').textContent = params.get('subject');
+    document.getElementById('reviewBody').textContent = params.get('body');
+
+    // Placeholder send logic
+    function sendMail() {
+      alert("✅ Mail sent successfully!");
+      window.location.href = "inbox.html";
+    }
+  </script>
+
+<script src="js/header.js"></script>
+
+</body>
+</html>
